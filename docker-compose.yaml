@@ -1,10 +1,10 @@
 services:
   app:
     build: .
-    imaga: kanadis/belajar-laravel
+    image: kanadis/belajar-laravel
     ports:
       - "8000:8000"
-    enivronment:
+    environment:
       APP_KEY: base64:XCh0cCoEtph9138B2u4QZG3qoEGc2ELf4JGkkkHyOmA=
       APP_DEBUG: "true"
       DB_CONNECTION: sqlite

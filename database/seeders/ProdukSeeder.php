@@ -13,6 +13,10 @@ class ProdukSeeder extends Seeder
      */
     public function run(): void
     {
+         if (DB::table('tb_kategori')->count() > 0) {
+            return;
+        }
+        
         DB::table('tb_kategori')->insert([
             [
                 'nama_kategori'=>'Elektronik',
