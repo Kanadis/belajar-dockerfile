@@ -6,11 +6,30 @@ services:
       - "8000:8000"
     environment:
       APP_KEY: base64:XCh0cCoEtph9138B2u4QZG3qoEGc2ELf4JGkkkHyOmA=
-      APP_DEBUG: "true"
-      DB_CONNECTION: sqlite
-      DB_DATABASE: /app/data/dataabase.sqlite
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-belajar_database}
+      DB_USERNAME: ${DB_USERNAME:-kanadis}
+      DB_PASSWORD: ${DB_PASSWORD:-kanadis123}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-belajar_database}
+      MYSQL_USER: ${DB_USERNAME:-kanadis}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-kanadis123}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-kanadis123}
     volumes:
-      - dbdata:/app/data
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 20
 
 volumes:
   dbdata:
