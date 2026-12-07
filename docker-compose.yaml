@@ -11,8 +11,8 @@ services:
       DB_HOST: db
       DB_PORT: 3306
       DB_DATABASE: ${DB_DATABASE:-belajar_database}
-      DB_USERNAME: ${DB_USERNAME:-kanadis}
-      DB_PASSWORD: ${DB_PASSWORD:-kanadis123}
+      DB_USERNAME: ${DB_USERNAME:-kalistus}
+      DB_PASSWORD: ${DB_PASSWORD:-245314022}
     depends_on:
       db:
         condition: service_healthy
@@ -21,9 +21,9 @@ services:
     image: mysql:8.4
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-belajar_database}
-      MYSQL_USER: ${DB_USERNAME:-kanadis}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-kanadis123}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-kanadis123}
+      MYSQL_USER: ${DB_USERNAME:-kalistus}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-245314022}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-245314022}
     volumes:
       - dbdata:/var/lib/mysql
     healthcheck:
