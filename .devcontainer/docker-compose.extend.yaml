@@ -1,0 +1,7 @@
+services:
+  app:
+    volumes:
+      - .:/app:cached
+    command: sleep infinity
+    environment:
+      APP_DEBUG: "true"
